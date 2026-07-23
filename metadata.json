@@ -1,0 +1,6 @@
+{
+  "name": "CRISP & CRUST",
+  "description": "Gourmet burgers and artisan pizzas online ordering platform with interactive menu, live order tracking, kitchen admin dashboard, and payment checkout.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
