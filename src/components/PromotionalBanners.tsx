@@ -54,6 +54,9 @@ export const PromotionalBanners: React.FC = () => {
                   src={COMBO_BANNER_URL}
                   alt="Crisp & Crust Combo Feast"
                   referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).src = 'https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?auto=format&fit=crop&w=800&q=80';
+                  }}
                   className="w-full h-64 lg:h-72 object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>

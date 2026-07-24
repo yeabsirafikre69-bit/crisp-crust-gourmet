@@ -15,11 +15,14 @@ async function startServer() {
   const PORT = 3000;
 
   // Initialize Database Connection (MongoDB / Mongoose with fallback)
-  await connectDB();
+  connectDB().catch((err) => {
+    console.warn('Database initialization deferred:', err?.message || err);
+  });
 
   // Middleware
   app.use(cors());
   app.use(express.json());
+  app.use(express.static(path.join(process.cwd(), 'public')));
 
   // API Routes
   app.use('/api/menu', menuRoutes);

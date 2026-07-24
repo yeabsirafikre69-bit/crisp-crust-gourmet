@@ -1,7 +1,6 @@
 import { FoodItem, Review, Coupon, Order } from '../types';
-
-export const HERO_IMAGE_URL = '/src/assets/images/crisp_crust_hero_1784756500318.jpg';
-export const COMBO_BANNER_URL = '/src/assets/images/crisp_crust_combo_1784756513096.jpg';
+export const HERO_IMAGE_URL = '/assets/images/crisp_crust_hero_1784756500318.jpg';
+export const COMBO_BANNER_URL = '/assets/images/crisp_crust_combo_1784756513096.jpg';
 
 export const MENU_ITEMS: FoodItem[] = [
   // --- BURGERS ---
