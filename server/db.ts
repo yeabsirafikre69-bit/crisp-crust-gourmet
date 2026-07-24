@@ -19,15 +19,22 @@ export const memoryStore = {
 };
 
 export async function connectDB() {
-  const uri = process.env.MONGODB_URI || 'mongodb://localhost:27017/crisp_crust';
-  
+  const uri = (process.env.MONGODB_URI || '').trim();
+
+  // If no valid MongoDB URI is provided, use resilient in-memory mode directly without throwing connection errors
+  if (!uri || uri.startsWith('MY_') || (!uri.startsWith('mongodb://') && !uri.startsWith('mongodb+srv://'))) {
+    console.log('ℹ️ Running in resilient in-memory data mode (no external MONGODB_URI configured).');
+    isConnected = false;
+    return;
+  }
+
   try {
     mongoose.set('strictQuery', false);
     await mongoose.connect(uri, {
-      serverSelectionTimeoutMS: 3000, // Quick timeout if local mongodb server is not running
+      serverSelectionTimeoutMS: 3000, // Quick timeout if database server is unreachable
     });
     isConnected = true;
-    console.log('✅ Connected to MongoDB at:', uri);
+    console.log('✅ Connected to MongoDB database successfully.');
 
     // Seed menu items if collection is empty
     const { MenuItem } = await import('./models/MenuItem');
@@ -37,8 +44,7 @@ export async function connectDB() {
       console.log(`🌱 Seeded ${MENU_ITEMS.length} menu items into MongoDB.`);
     }
   } catch (error: any) {
-    console.warn('⚠️ MongoDB connection failed or offline:', error.message);
-    console.warn('ℹ️ Running in resilient fallback mode (in-memory data store).');
+    console.log(`ℹ️ MongoDB connection unavailable (${error.message || 'offline'}). Running in resilient in-memory mode.`);
     isConnected = false;
   }
 }
